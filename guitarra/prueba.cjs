@@ -7,7 +7,7 @@ for(const[nom,w,h]of[['ipad',1180,760],['ipad-panel',720,900],['movil',844,390],
  await p.goto('file://'+__dirname+'/index.html');await p.waitForTimeout(400);
  const est=()=>p.evaluate(()=>{const e=__g.est();return{...e,no:e.no.length,n:e.no[e.sig]}});
  ok(nom+' sin desbordar',await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
- await p.click('#go');await p.click('#ritmo [data-v="0"]');const cdp=await c.newCDPSession(p);
+ await p.click('#go');await p.click('#libre [data-v="0"]');await p.click('#ritmo [data-v="0"]');const cdp=await c.newCDPSession(p);
  const pos=(s,t)=>p.evaluate(([s,t])=>{const g=__g.geo(),r=document.getElementById('c').getBoundingClientRect();return{x:r.left+(t?g.ca+g.an*(t-.5):g.hx+30),y:r.top+__g.Y(s)}},[s,t]);
  const T=(type,touchPoints)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints});
  const toca=async(s,t,ns)=>{const a=[];let i=1;for(const[c,f]of ns||[[s,t]])if(f){a.push({...await pos(c,f),id:10+i++});await T('touchStart',a)}a.push({...await pos(s,0),id:2});await T('touchStart',a);await T('touchEnd',[])};
